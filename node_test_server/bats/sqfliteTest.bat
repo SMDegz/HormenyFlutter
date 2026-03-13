@@ -1,0 +1,1 @@
+cd ..\..\automated_testing_demo && flutter test .\integration_test\sqflite_test.dart --machine > ..\node_test_server\logs\sqflite_test.txt

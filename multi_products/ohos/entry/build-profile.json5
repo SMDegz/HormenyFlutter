@@ -1,0 +1,26 @@
+{
+  "apiType": 'stageMode',
+  "buildOption": {
+  },
+  "targets": [
+    {
+      "name": "default",
+      "runtimeOS": "HarmonyOS"
+    },
+    {
+      "name": "ohosTest",
+    },
+    {
+      "name": "myflavor",
+      "source": {
+        "abilities": [
+          {
+            "name": "EntryAbility",
+            "label": "$string:EntryAbility_myflavor",
+            "launchType": "singleton"
+          }
+        ]
+      }
+    }
+  ]
+}

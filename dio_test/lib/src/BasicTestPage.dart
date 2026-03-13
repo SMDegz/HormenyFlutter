@@ -1,0 +1,99 @@
+import 'dart:io';
+
+import 'package:dio/dio.dart';
+import 'package:dio_test/src/utils.dart';
+
+import '../DioExtens.dart';
+import '../common/test_page.dart';
+import '../mock/adapters.dart';
+
+class BasicTestPage extends TestPage {
+  BasicTestPage(super.title) {
+    test('test headers', () {
+      final headers = Headers.fromMap({
+        'set-cookie': ['k=v', 'k1=v1'],
+        'content-length': ['200'],
+        'test': ['1', '2'],
+      });
+      headers.add('SET-COOKIE', 'k2=v2');
+      expect(headers.value('content-length'), '200');
+      expect(Future(() => headers.value('test')), '');
+      expect(headers['set-cookie']?.length, 3);
+      headers.remove('set-cookie', 'k=v');
+      expect(headers['set-cookie']?.length, 2);
+      headers.removeAll('set-cookie');
+      expect(headers['set-cookie'], 'isNull');
+      final ls = [];
+      headers.forEach((k, list) => ls.addAll(list));
+      expect(ls.length, 3);
+      expect(headers.toString(), 'content-length: 200\ntest: 1\ntest: 2\n');
+      headers.set('content-length', '300');
+      expect(headers.value('content-length'), '300');
+      headers.set('content-length', ['400']);
+      expect(headers.value('content-length'), '400');
+
+      final headers1 = Headers();
+      headers1.set('xx', 'v');
+      expect(headers1.value('xx'), 'v');
+      headers1.clear();
+      expect(headers1.map.isEmpty, 'isTrue');
+    });
+
+    test('Dio().get("https://http.invalid")', () async {
+      expect(
+        getDio().get('https://http.invalid'),
+        (){
+            (DioException e) => e.type == (DioExceptionType.connectionError);
+            if (!isWeb) (DioException e) => e.error is SocketException;
+        },
+      );
+    });
+
+    test('CancelToken().cancel("cancelled")', () async {
+      final dio = getDio()
+        ..httpClientAdapter = MockAdapter()
+        ..options.baseUrl = MockAdapter.mockBase;
+      final token = CancelToken();
+      Future.delayed(const Duration(milliseconds: 10), () {
+        token.cancel('cancelled');
+        dio.httpClientAdapter.close(force: true);
+      });
+
+      expect(
+        dio.get('/test-timeout', cancelToken: token),
+        (e) => e is DioException && CancelToken.isCancel(e),
+      );
+    });
+
+    test('dio.get("/401",options: Options(validateStatus: (status) => true))', () async {
+      final dio = getDio()
+        ..options.baseUrl = EchoAdapter.mockBase
+        ..httpClientAdapter = EchoAdapter();
+      expect(
+        dio.get('/401'),
+            (e) => e is DioException &&
+                e.type == DioExceptionType.badResponse &&
+                e.response!.statusCode == 401,
+      );
+      final r = await dio.get(
+        '/401',
+        options: Options(validateStatus: (status) => true),
+      );
+      expect(r.statusCode, 401);
+    });
+
+    test('dio.post("/post",data: {"a": 1, "b": 2, "c": 3},)', () async {
+      final dio = getDio()
+        ..options.baseUrl = EchoAdapter.mockBase
+        ..httpClientAdapter = EchoAdapter();
+
+      final response = await dio.post(
+        '/post',
+        data: {'a': 1, 'b': 2, 'c': 3},
+      );
+      expect(response.data, '{"a":1,"b":2,"c":3}');
+      expect(response.statusCode, 200);
+    });
+  }
+
+}

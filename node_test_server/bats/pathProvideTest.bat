@@ -1,0 +1,1 @@
+cd ..\..\automated_testing_demo && flutter test .\integration_test\path_provider_test.dart --machine > ..\node_test_server\logs\path_provider_test.txt

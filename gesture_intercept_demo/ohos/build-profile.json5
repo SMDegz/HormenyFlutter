@@ -1,0 +1,41 @@
+{
+  "app": {
+    "signingConfigs": [
+      {
+        "name": "default",
+        "type": "HarmonyOS",
+        "material": {
+          "certpath": "C:\\Users\\Administrator\\.ohos\\config\\default_ohos_NOlO-QoOof-_nkygvzZYmtX3oKUSWxK8ricmp1sUDcY=.cer",
+          "storePassword": "0000001B54859D509E71F43AACDD50700F6AFC20E939FC79F8FF3B02E2F5EF22F5A616461E046A436AD0DF",
+          "keyAlias": "debugKey",
+          "keyPassword": "0000001B1E2423A9CFEBA85597BE783414047D5859C694A22129E965D607AD24195A80BA74182C631B97C4",
+          "profile": "C:\\Users\\Administrator\\.ohos\\config\\default_ohos_NOlO-QoOof-_nkygvzZYmtX3oKUSWxK8ricmp1sUDcY=.p7b",
+          "signAlg": "SHA256withECDSA",
+          "storeFile": "C:\\Users\\Administrator\\.ohos\\config\\default_ohos_NOlO-QoOof-_nkygvzZYmtX3oKUSWxK8ricmp1sUDcY=.p12"
+        }
+      }
+    ],
+    "products": [
+      {
+        "name": "default",
+        "signingConfig": "default",
+        "compatibleSdkVersion": "5.0.0(12)",
+        "runtimeOS": "HarmonyOS",
+      }
+    ]
+  },
+  "modules": [
+    {
+      "name": "entry",
+      "srcPath": "./entry",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": [
+            "default"
+          ]
+        }
+      ]
+    }
+  ]
+}
